@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Love &lt;3</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap');
+
   body {
     margin:0; padding:0; height:100vh;
     display:flex; justify-content:center; align-items:center;
-    background:#2b2b2b; font-family:'Segoe UI',Tahoma,sans-serif;
+    background:#2b2b2b;
+    font-family:'Comfortaa','Segoe UI',Tahoma,sans-serif;
     overflow:hidden;
   }
   .window {
@@ -17,7 +19,7 @@
     background-color:#ffeef2;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Ctext x='15' y='45' font-size='32'%3E🍓%3C/text%3E%3Ctext x='60' y='85' font-size='32'%3E🍓%3C/text%3E%3C/svg%3E");
     background-size:90px 90px;
-    border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,.5);
+    border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,.5);
     position:relative; overflow:hidden;
     display:flex; flex-direction:column; align-items:center;
     border-top:28px solid #ffffff;
@@ -27,39 +29,62 @@
     font-size:12px; color:#888; display:flex; align-items:center; gap:6px;
   }
   .window-title .dot { color:#ff4d6d; font-size:14px; }
+
   .question {
-    margin-top:30px; font-size:17px; color:#222;
+    margin-top:26px;
+    padding:10px 22px;
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    border-radius:16px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    font-size:19px; font-weight:700; color:#c2185b;
     font-style:italic; text-align:center; z-index:2;
+    letter-spacing:0.3px;
   }
+
   .cat {
-    margin-top:10px; height:170px; width:auto; max-width:80%;
+    margin-top:12px; height:170px; width:auto; max-width:80%;
     object-fit:contain; z-index:2;
     animation:float 2s ease-in-out infinite;
-    filter:drop-shadow(0 4px 6px rgba(0,0,0,.1));
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.15));
   }
   @keyframes float {
     0%,100%{transform:translateY(0)}
     50%{transform:translateY(-8px)}
   }
+
   .buttons { position:relative; width:100%; height:90px; margin-top:5px; }
   .btn {
     position:absolute; padding:12px 26px; font-size:15px; font-weight:bold;
-    border:none; border-radius:4px; cursor:pointer;
-    background:#ff1a1a; color:#fff; box-shadow:0 2px 6px rgba(0,0,0,.2);
+    font-family:inherit;
+    border:none; border-radius:10px; cursor:pointer;
+    background:#ff1a1a; color:#fff; box-shadow:0 3px 8px rgba(0,0,0,.25);
     transition:background .2s, transform .2s;
   }
   .btn:hover { background:#d40000; }
   #noBtn { left:28%; top:5px; transition:left .15s, top .15s, transform .15s; }
   #yesBtn { left:55%; top:45px; }
   #yesBtn:hover { transform:scale(1.08); }
+
   .final {
     display:none; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:30px; z-index:3; animation:pop .5s ease-out;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-radius:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    margin:auto;
   }
-  .final .big { font-size:26px; font-weight:bold; color:#d6336c; margin-bottom:12px; }
-  .final .small { font-size:16px; color:#444; }
+  .final .big {
+    font-size:27px; font-weight:700; color:#c2185b; margin-bottom:12px;
+    text-shadow:0 1px 2px rgba(255,255,255,0.8);
+  }
+  .final .small { font-size:16px; color:#444; line-height:1.5; }
   .final .emoji { font-size:70px; margin-bottom:10px; animation:float 1.5s ease-in-out infinite; }
   @keyframes pop { 0%{transform:scale(.6);opacity:0} 100%{transform:scale(1);opacity:1} }
+
   .heart {
     position:fixed; pointer-events:none; z-index:999; font-size:22px;
     transition:transform 3s linear, opacity 3s linear;
@@ -73,6 +98,66 @@
   <div id="questionBlock" style="display:flex; flex-direction:column; align-items:center; width:100%;">
     <div class="question">А ты любишь меня?</div>
 
-    <!-- Твой котик, вшитый прямо в код (base64). Работает везде. -->
-    <img class="cat" alt="Котик"
-      src="data:image/webp;base64,UklGRuIEAABXRUJQVlA4WAoAAAAQAAAAvwAAvwAAQUxQSAcBAAABgG3btmpZ2/bt2aZt27Zt27Zt27Zt27Zt27Zt27b9/7/vQUQ8AOX//z8zZ2bOzJmZM2fOzJk5c2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJkzZ2bOnJ
+    <!-- Твой котик. Файл cat.webp должен лежать рядом с index.html -->
+    <img src="cat.webp" alt="Котик" class="cat">
+
+    <div class="buttons">
+      <button class="btn" id="noBtn">Нет</button>
+      <button class="btn" id="yesBtn">Да</button>
+    </div>
+  </div>
+
+  <div class="final" id="finalMessage">
+    <div class="emoji">😻💖</div>
+    <div class="big">Ну ты ж мой котик❤️</div>
+    <div class="small">Ты моя самая прекрасная девочка!<br>Люблю тебя больше всех на свете 🥰</div>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const questionBlock = document.getElementById('questionBlock');
+  const finalMessage = document.getElementById('finalMessage');
+  const win = document.querySelector('.window');
+
+  function moveNoBtn(e) {
+    e.preventDefault();
+    const rect = win.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = rect.width - btnRect.width - 10;
+    const maxY = rect.height - btnRect.height - 40;
+    noBtn.style.left = Math.max(10, Math.random() * maxX) + 'px';
+    noBtn.style.top = Math.max(10, Math.random() * maxY) + 'px';
+    noBtn.style.transform = 'rotate(' + (Math.random() * 40 - 20) + 'deg) scale(0.9)';
+  }
+  noBtn.addEventListener('mouseover', moveNoBtn);
+  noBtn.addEventListener('touchstart', moveNoBtn);
+
+  yesBtn.addEventListener('click', () => {
+    questionBlock.style.display = 'none';
+    finalMessage.style.display = 'flex';
+    createHearts();
+  });
+
+  function createHearts() {
+    for (let i = 0; i < 35; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = ['❤️','💖','💕','💘','💗'][Math.floor(Math.random()*5)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '100vh';
+        heart.style.fontSize = (Math.random() * 22 + 16) + 'px';
+        document.body.appendChild(heart);
+        requestAnimationFrame(() => {
+          heart.style.transform = `translateY(-${window.innerHeight + 100}px) rotate(${Math.random()*360}deg)`;
+          heart.style.opacity = '0';
+        });
+        setTimeout(() => heart.remove(), 3500);
+      }, i * 80);
+    }
+  }
+</script>
+</body>
+</html>
